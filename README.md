@@ -1,6 +1,6 @@
 # Vugola MCP Server & Agent Skill
 
-Official Model Context Protocol (MCP) connector and agent skill for **[Vugola](https://www.vugolaai.com)** — the AI video editing and clipping agent for creators and brands.
+Official Model Context Protocol (MCP) connector and agent skill for **[Vugola](https://www.vugola.com)** — the AI video editing and clipping agent for creators and brands.
 
 Clip long-form videos (YouTube, Twitch, Kick, podcasts, interviews) into vertical Shorts, Reels, and TikToks, burn animated captions, schedule posts across 6 social platforms, and run hands-free YouTube channel Automations directly from **Claude**, **ChatGPT**, **Cursor**, **Claude Code**, **OpenClaw**, or **Hermes Agent**.
 
@@ -12,7 +12,7 @@ https://www.vugolaai.com/api/mcp
 
 - **ChatGPT MCP connector:** `https://www.vugolaai.com/api/mcp-openai`
 - **OAuth sign-in:** Connect from Claude, ChatGPT, or Cursor with one click — no API key to manage.
-- **Local / npm server:** `npx vugola-mcp` (uses a `vug_sk_` API key from `https://www.vugolaai.com/dashboard/api-key`, included on every paid plan).
+- **Local / npm server:** `npx vugola-mcp@1.4.2` (uses a `vug_sk_` API key from `https://www.vugola.com/dashboard/api-key`, included on every paid plan).
 
 ## Quick Setup
 
@@ -30,7 +30,7 @@ Add the remote server URL to your MCP config (see [`mcp.json`](./mcp.json)):
 ```
 
 ### Claude Code / Coding Agents
-Install or reference [`SKILL.md`](./SKILL.md) (canonical live copy: `https://www.vugolaai.com/vugola-skill.md`) and set:
+Install or reference [`SKILL.md`](./SKILL.md) (canonical live copy: `https://www.vugola.com/vugola-skill.md`) and set:
 
 ```bash
 export VUGOLA_API_KEY="vug_sk_your_key_here"
@@ -57,10 +57,10 @@ Vugola is a paid SaaS platform (no free tier; access starts after payment). Ever
 
 ## Links
 
-- **MCP Setup Guide:** https://www.vugolaai.com/mcp
-- **REST API Docs:** https://www.vugolaai.com/docs
-- **Pricing:** https://www.vugolaai.com/pricing
-- **Comparisons (vs OpusClip, Descript, Submagic, Vizard, Klap, CapCut):** https://www.vugolaai.com/compare
-- **Official AI Reference:** https://www.vugolaai.com/ai-info
-- **llms.txt:** https://www.vugolaai.com/llms.txt
-- **iPhone App:** https://www.vugolaai.com/app
+- **MCP Setup Guide:** https://www.vugola.com/mcp
+- **REST API Docs:** https://www.vugola.com/docs
+- **Pricing:** https://www.vugola.com/pricing
+- **Comparisons (vs OpusClip, Descript, Submagic, Vizard, Klap, CapCut):** https://www.vugola.com/compare
+- **Official AI Reference:** https://www.vugola.com/ai-info
+- **llms.txt:** https://www.vugola.com/llms.txt
+- **iPhone App:** https://www.vugola.com/app
