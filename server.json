@@ -2,22 +2,31 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.VCoder25/vugola-mcp",
   "description": "Official Vugola MCP server: AI video editing, clipping, captions, and 6-platform scheduling.",
+  "title": "Vugola",
   "repository": {
     "url": "https://github.com/Vugola/vugola-mcp",
     "source": "github"
   },
-  "version": "1.4.0",
+  "version": "1.4.2",
+  "websiteUrl": "https://www.vugola.com/mcp",
+  "icons": [
+    {
+      "src": "https://www.vugola.com/favicon.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "vugola-mcp",
-      "version": "1.4.0",
+      "version": "1.4.2",
       "transport": {
         "type": "stdio"
       },
       "environmentVariables": [
         {
-          "description": "Your Vugola API key (prefix vug_sk_). Get one at https://www.vugolaai.com/dashboard/api-key. Requires a paid Vugola plan.",
+          "description": "Your Vugola API key (prefix vug_sk_). Get one at https://www.vugola.com/dashboard/api-key. Requires a paid Vugola plan.",
           "isRequired": true,
           "format": "string",
           "isSecret": true,

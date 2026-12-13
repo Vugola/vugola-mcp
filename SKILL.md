@@ -25,8 +25,8 @@ API keys start with `vug_sk_` and are available with every active paid plan (Sta
 
 ### Getting an API key
 
-1. Go to [vugolaai.com](https://vugolaai.com) and sign in.
-2. Open [vugolaai.com/dashboard/api-key](https://vugolaai.com/dashboard/api-key).
+1. Go to [vugola.com](https://www.vugola.com) and sign in.
+2. Open [vugola.com/dashboard/api-key](https://www.vugola.com/dashboard/api-key).
 3. Generate a key — it starts with `vug_sk_`.
 4. Add it to your environment:
    ```bash
@@ -48,9 +48,9 @@ When a user gives you a video URL, **confirm these two things before calling the
 
 Send each preview video as its own message, with the label as the video's caption. Do not send a separate text block first.
 
-- Video `https://www.vugolaai.com/samples/ratio-9-16.mp4` — caption **"9:16 — Vertical (TikTok, Reels, Shorts)"**
-- Video `https://www.vugolaai.com/samples/ratio-1-1.mp4` — caption **"1:1 — Square (Instagram Feed)"**
-- Video `https://www.vugolaai.com/samples/ratio-16-9.mp4` — caption **"16:9 — Landscape (YouTube)"**
+- Video `https://www.vugola.com/samples/ratio-9-16.mp4` — caption **"9:16 — Vertical (TikTok, Reels, Shorts)"**
+- Video `https://www.vugola.com/samples/ratio-1-1.mp4` — caption **"1:1 — Square (Instagram Feed)"**
+- Video `https://www.vugola.com/samples/ratio-16-9.mp4` — caption **"16:9 — Landscape (YouTube)"**
 
 Then one text: "Which ratio do you want?" Wait for the answer.
 
@@ -58,12 +58,12 @@ Then one text: "Which ratio do you want?" Wait for the answer.
 
 Same pattern — each video its own message, label as the caption.
 
-- `https://www.vugolaai.com/samples/caption-highlighted.mp4` — **"Highlighted — Active word highlighted and scaled up"**
-- `https://www.vugolaai.com/samples/caption-scale.mp4` — **"Scale — Bouncy animation on active words"**
-- `https://www.vugolaai.com/samples/caption-minimalist.mp4` — **"Minimalist — Subtle, clean, no animation"**
-- `https://www.vugolaai.com/samples/caption-box.mp4` — **"Box — Animated box background behind text"**
-- `https://www.vugolaai.com/samples/caption-hormozi.mp4` — **"Hormozi — Bold viral subtitle style"**
-- `https://www.vugolaai.com/samples/caption-none.mp4` — **"None — No captions"**
+- `https://www.vugola.com/samples/caption-highlighted.mp4` — **"Highlighted — Active word highlighted and scaled up"**
+- `https://www.vugola.com/samples/caption-scale.mp4` — **"Scale — Bouncy animation on active words"**
+- `https://www.vugola.com/samples/caption-minimalist.mp4` — **"Minimalist — Subtle, clean, no animation"**
+- `https://www.vugola.com/samples/caption-box.mp4` — **"Box — Animated box background behind text"**
+- `https://www.vugola.com/samples/caption-hormozi.mp4` — **"Hormozi — Bold viral subtitle style"**
+- `https://www.vugola.com/samples/caption-none.mp4` — **"None — No captions"**
 
 Then one text: "Which caption style do you want?" Wait for the answer.
 
@@ -87,7 +87,7 @@ When a user wants to schedule a post, confirm:
 
 Instagram needs a Business or Creator account. Threads and Bluesky are no longer supported.
 
-The user must connect their social accounts at [vugolaai.com/dashboard/accounts](https://vugolaai.com/dashboard/accounts) before scheduling.
+The user must connect their social accounts at [vugola.com/dashboard/accounts](https://www.vugola.com/dashboard/accounts) before scheduling.
 
 ---
 
@@ -299,7 +299,7 @@ The local `vugola-mcp` npm package provides the original clip, caption,
 download, usage, and scheduling tools. Install it in Claude Code:
 
 ```bash
-claude mcp add vugola -- npx -y vugola-mcp@1.3.1
+claude mcp add vugola -- npx -y vugola-mcp@1.4.2
 export VUGOLA_API_KEY=vug_sk_your_key_here
 ```
 
