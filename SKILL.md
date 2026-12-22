@@ -1,15 +1,17 @@
 ---
 name: vugola
-description: Clip long videos into short-form viral clips, caption short videos, schedule social posts, and manage hands-free YouTube channel Automations using the Vugola API. Use when the user mentions Vugola, clipping a video, turning a podcast or stream into clips, adding captions to a video, scheduling social posts, or automating a channel.
+description: Turn long videos into short clips, caption short videos, schedule social posts, and manage hands-free YouTube channel Automations using the Vugola API. Use when the user mentions Vugola, clipping a video, turning a podcast or stream into clips, adding captions to a video, scheduling social posts, or automating a channel.
 ---
 
 # Vugola
 
-Vugola turns long-form video into short-form content. Give it a video URL — a podcast, interview, livestream, or YouTube upload — and Vugola finds the best moments, reframes them vertically, burns in captions, and scores each clip for virality. It can also caption a short video without clipping it, schedule finished clips to Instagram, Facebook, TikTok, X, and LinkedIn, and watch a YouTube channel to clip and post every eligible new upload automatically.
+Vugola turns long-form video into short-form content. Give it a video URL — a podcast, interview, livestream, or YouTube upload — and Vugola finds the best moments, reframes them vertically, and can add captions in your selected style. It can also caption a short video without clipping it, schedule finished clips to Instagram, Facebook, TikTok, X, and LinkedIn, and watch a YouTube channel to clip and post every eligible new upload automatically.
 
 You can drive Vugola entirely from Claude Code with this skill — no web UI needed.
 
 ## Authentication
+
+[OpenAPI 3.1 specification](https://www.vugola.com/api/v1/openapi.json)
 
 Every API request needs a Bearer token.
 
@@ -17,11 +19,11 @@ Every API request needs a Bearer token.
 Authorization: Bearer vug_sk_your_key_here
 ```
 
-**Base URL:** `https://www.vugolaai.com/api/v1`
+**Base URL:** `https://www.vugola.com/api/v1`
 
 Use this URL exactly. Do not switch to the apex domain or any subdomain.
 
-API keys start with `vug_sk_` and are available with every active paid plan (Starter, Creator, Pro).
+API keys start with `vug_sk_` and are available with every active paid plan (Lite, Starter, Creator, Ultra).
 
 ### Getting an API key
 
@@ -62,7 +64,7 @@ Same pattern — each video its own message, label as the caption.
 - `https://www.vugola.com/samples/caption-scale.mp4` — **"Scale — Bouncy animation on active words"**
 - `https://www.vugola.com/samples/caption-minimalist.mp4` — **"Minimalist — Subtle, clean, no animation"**
 - `https://www.vugola.com/samples/caption-box.mp4` — **"Box — Animated box background behind text"**
-- `https://www.vugola.com/samples/caption-hormozi.mp4` — **"Hormozi — Bold viral subtitle style"**
+- `https://www.vugola.com/samples/caption-hormozi.mp4` — **"Hormozi — Bold subtitle style"**
 - `https://www.vugola.com/samples/caption-none.mp4` — **"None — No captions"**
 
 Then one text: "Which caption style do you want?" Wait for the answer.
@@ -93,8 +95,8 @@ The user must connect their social accounts at [vugola.com/dashboard/accounts](h
 
 ## Before You Create or Change an Automation
 
-Automations require a Creator or Pro workspace owner. Creator includes one
-Automation; Pro includes up to five.
+Automations require a Creator or Ultra workspace owner. Creator includes one
+Automation; Ultra includes up to five at 3,600 coins a month, and up to 15 at 6,000 or 9,000.
 
 1. Call `GET /automations/destinations` and show the connected accounts. Never
    guess a connection ID.
@@ -120,16 +122,13 @@ An async job created by `POST /clip`. Vugola transcribes the source video, finds
 An async job created by `POST /caption`. It burns captions onto a video up to 20 minutes at its original quality and dimensions — no minimum, clipping, moment-finding, or reframing. `mode` is `captions`. It uses the **same status endpoint** as clipping jobs (`GET /clip/:job_id`) and returns a single clip — the captioned video.
 
 ### Clip
-One rendered short-form video from a clipping job. Each clip has a `title` (AI-generated), `duration` (seconds), `virality_score`, and a `download_url`.
-
-### Virality score
-An integer from 10 to 100 predicting how well a clip will perform — higher is better; 0 when a clip has no score (caption jobs). The `clips` array is returned sorted by virality score, highest first.
+One rendered short-form video from a clipping job. Each clip has a `title` (AI-generated), `duration` (seconds), and a `download_url`.
 
 ### Scheduled post
 A queued social post created by `POST /schedule`. Status moves `scheduled` → `processing` → `posted` (or `failed`/`cancelled`). Only `scheduled` posts can be cancelled.
 
 ### Credits
-Clipping and captions cost 1 AI credit per started source minute, with no separate job minimum. `credit_quote.ai_credits` is the exact required credit amount before work starts, and `ai_credits_used` is the completed-job charge. These are the same credits shown in Vugola. The API will not start a job the account cannot afford. Credits reset with the billing cycle. Caption jobs that detect no speech are refunded automatically.
+Clipping and captions cost 5 coins per started source minute, with no separate job minimum (returned in the existing `ai_credits` API fields). Agent 1 edits cost 5 coins per edit; 1080p Studio export, uploads, first transcription in the Studio editor, and failed generations cost 0 coins; re-transcribing in another language costs 5 coins per run. For clipping, send `max_credits: 0` before approving any spend. `credit_quote.ai_credits` gives the required amount, and `ai_credits_used` is the completed-job charge. These are the same coins shown in Vugola. The API will not start a job the account cannot afford. Plan coins refresh every month, including on annual plans. Unused coins from each new pack stay valid for 12 months. Plan renewals and new purchases do not extend that deadline. Caption jobs that detect no speech are refunded automatically.
 
 ---
 
@@ -137,35 +136,46 @@ Clipping and captions cost 1 AI credit per started source minute, with no separa
 
 ### 1. Clip a long video
 
+The example responses use a ten-minute source.
+
 ```
-Step 1 — Start the job
+Step 1 — Get a quote
 POST /clip
 {
   "video_url": "https://www.youtube.com/watch?v=VIDEO_ID",
   "aspect_ratio": "9:16",
-  "caption_style": "highlighted"
+  "caption_style": "highlighted",
+  "max_credits": 0
 }
-→ 202 { job_id, status: "processing", credit_quote: { ai_credits, billable_seconds }, message: "..." }
+→ 200 { status: "quote", job_started: false, credit_quote: { ai_credits: 50, billable_seconds: 600 } }
 
-The video must be 5 minutes to 3 hours long. If you re-submit the same
-video_url + aspect_ratio + caption_style while a recent job is still in
-flight or completed, the API returns that existing job with
-"duplicate": true and charges nothing.
+Step 2 — Start the approved job
+Show credit_quote.ai_credits. Reuse a spending limit the user already gave if
+it covers the quote. Otherwise, get approval for the quoted coins first.
+Send the same POST /clip body with max_credits set to that approved limit.
+For example, if the approved limit is 50 coins, use "max_credits": 50.
+→ 202 { job_id, status: "processing", credit_quote: { ai_credits: 50, billable_seconds: 600 }, message: "..." }
 
-Step 2 — Poll for progress (every 30–60 seconds, jobs take 10–30 min)
+The video must be 5 minutes to 3 hours long. A recent matching job can return
+its existing job_id and "duplicate": true instead of a new quote or job.
+Check its status. If the API returns 409 job_initializing, retry the same
+request shortly. If a new quote exceeds the limit, keep the cap and get fresh approval.
+For 409 credit_limit_exceeded, wait the returned retry_after_minutes before
+requesting another quote.
+
+Step 3 — Poll for progress (every 30–60 seconds, jobs take 10–30 min)
 GET /clip/{job_id}
 → { status: "processing", progress: 45, clips_ready: 2, clips_total: 5, clips: [ ...finished so far ] }
-→ { status: "complete", ai_credits_used: 10, clips: [...], download_endpoint: "..." }
+→ { status: "complete", ai_credits_used: 50, clips: [...], download_endpoint: "..." }
 
-Step 3 — Present clips as they become available
+Step 4 — Present clips as they become available
 Keep polling until status is complete, failed, or canceled, presenting new clips as
-they appear. The clips array is sorted by virality_score (highest first) and fills in
-while the job is still rendering. (Hosted MCP and REST only — the npm vugola-mcp
+they appear in the clips array while the job is still rendering. (Hosted MCP and REST only — the npm vugola-mcp
 package currently shows counts until the job completes.) Each clip has title, duration,
-virality_score, download_url, preview_url (plays in a browser, scrubbable) and thumbnail_url.
+download_url, preview_url (plays in a browser, scrubbable) and thumbnail_url.
 clips_total counts every attempted clip. clips_total is null until the first clip job exists.
 
-Step 4 — Download
+Step 5 — Download
 GET /clip/{job_id}/download/all
 → { clips: [{ clip_index, title, filename, download_url, ... }] }
 download_url is a one-hour Vugola-signed delivery link — open it in a browser
@@ -215,7 +225,7 @@ Delete:       DELETE /automations/{automation_id}
 Create requests require `channel_url` and `destination_connection_ids`.
 Optional settings are `aspect_ratio`, `caption_style`,
 `post_caption_enabled`, `posting_times` (1–5 local `HH:MM` values), and
-`timezone` (IANA name). See [api-reference.md](api-reference.md) for the full
+`timezone` (IANA name). See [api-reference.md](https://www.vugola.com/skill/vugola/api-reference.md) for the full
 schema.
 
 ### 4. Schedule clips to social media
@@ -230,7 +240,7 @@ POST /schedule
       "platform": "tiktok",
       "caption": "This hook changes everything",
       "scheduled_at": "2026-06-01T15:00:00.000Z",
-      "media_url": "https://www.vugolaai.com/api/v1/clip/JOB_ID/download/1?download_token=..."
+      "media_url": "https://www.vugola.com/api/v1/clip/JOB_ID/download/1?download_token=..."
     }
   ]
 }
@@ -262,15 +272,17 @@ GET /usage/history → paginated credit transactions
 
 Call `GET /status` before starting a job to confirm the key works and there are enough credits.
 
+`ai_credits_used_this_month` reports net credit usage after refunds, starting at the last recorded credit reset or the start of the current UTC month if there is no recorded reset. `ai_credits_total` is your monthly plan allowance. `ai_credits_remaining` is your current workspace balance.
+
 ---
 
 ## API Reference
 
-Complete request/response schemas for every endpoint are in [api-reference.md](api-reference.md).
+Complete request/response schemas for every endpoint are in [api-reference.md](https://www.vugola.com/skill/vugola/api-reference.md).
 
 ## FAQ
 
-Product, billing, credits, platform support, and troubleshooting answers are in [faq.md](faq.md).
+Product, billing, credits, platform support, and troubleshooting answers are in [faq.md](https://www.vugola.com/skill/vugola/faq.md).
 
 ---
 
@@ -280,16 +292,18 @@ Product, billing, credits, platform support, and troubleshooting answers are in 
 - **Poll, don't block.** Clipping jobs take 10–30 minutes. Poll `GET /clip/:job_id` every 30–60 seconds. Vugola also emails the user when clips are ready.
 - **Vugola-signed download links expire after ~1 hour.** Download clips promptly, or re-fetch `GET /clip/:job_id/download/all` to get fresh links.
 - **Rate limits:** `POST /clip` is 5/minute; max 3 jobs processing at once; 20 failed clip requests in an hour blocks further clip requests until the window resets.
-- **Credits:** clipping and captions cost 1 AI credit per started source minute, with no separate job minimum. Read the exact locked quote from `credit_quote.ai_credits` and the completed charge from `ai_credits_used`. Output clip count adds no charge. Use `ai_credits_remaining` for the current balance. A `402 insufficient_credits` response includes `ai_credits_remaining`, `ai_credits_needed`, and `upgrade_url`.
+- **Credits:** clipping and captions cost 5 coins per started source minute, with no separate job minimum (returned in the existing `ai_credits` API fields). Read the exact locked quote from `credit_quote.ai_credits` and the completed charge from `ai_credits_used`. Output clip count adds no charge. Use `ai_credits_remaining` for the current balance. A `402 insufficient_credits` response includes `ai_credits_remaining`, `ai_credits_needed`, and `upgrade_url`.
 - **Every error has a human-readable `message`.** Relay it to the user along with the fix. The stable `error` code is what you branch on in code.
-- **Never retry a `POST` after a `500`** without idempotency — clipping a video twice double-charges credits. Re-fetching idempotent `GET`s is safe.
+- **Check the result before retrying a POST after a server error.** If you already have a job ID, fetch it. Use the action’s idempotency protection when available. For a clipping retry, keep the source, source window, settings, and approved cap.
 
 ---
 
 ## Driving Vugola via MCP instead
 
-Vugola's official OAuth MCP at `https://www.vugolaai.com/api/mcp` exposes the
-eight clip/schedule tools plus nine Automation tools:
+Vugola's official OAuth MCP at `https://www.vugola.com/api/mcp-studio` exposes
+the eight clip/schedule tools, image and video generation (`generate_image`,
+`generate_video`, `quote_generation`, `get_generation`, saved elements), and
+nine Automation tools:
 `list_automation_destinations`, `resolve_automation_channel`,
 `create_automation`, `list_automations`, `get_automation`,
 `update_automation`, `pause_automation`,
@@ -299,7 +313,7 @@ The local `vugola-mcp` npm package provides the original clip, caption,
 download, usage, and scheduling tools. Install it in Claude Code:
 
 ```bash
-claude mcp add vugola -- npx -y vugola-mcp@1.4.2
+claude mcp add vugola -- npx -y vugola-mcp@1.3.1
 export VUGOLA_API_KEY=vug_sk_your_key_here
 ```
 

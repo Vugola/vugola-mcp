@@ -2,15 +2,16 @@
 
 Official Model Context Protocol (MCP) connector and agent skill for **[Vugola](https://www.vugola.com)** — the AI video editing and clipping agent for creators and brands.
 
-Clip long-form videos (YouTube, Twitch, Kick, podcasts, interviews) into vertical Shorts, Reels, and TikToks, burn animated captions, schedule posts across 6 social platforms, and run hands-free YouTube channel Automations directly from **Claude**, **ChatGPT**, **Cursor**, **Claude Code**, **OpenClaw**, or **Hermes Agent**.
+Clip long-form videos (YouTube, Twitch, Kick, podcasts, interviews) into vertical Shorts, Reels, and TikToks, burn animated captions, make images and videos, schedule posts across 6 social platforms, and run hands-free YouTube channel Automations directly from **Claude**, **ChatGPT**, **Cursor**, **Claude Code**, **OpenClaw**, or **Hermes Agent**.
 
 ## Remote MCP Endpoint
 
 ```text
-https://www.vugolaai.com/api/mcp
+https://www.vugola.com/api/mcp-studio
 ```
 
-- **ChatGPT MCP connector:** `https://www.vugolaai.com/api/mcp-openai`
+- **ChatGPT MCP connector:** `https://www.vugola.com/api/mcp-openai`
+- **Already connected?** Connections made with `https://www.vugola.com/api/mcp` keep working for clips, captions and scheduling. Add the address above once to get images and videos too.
 - **OAuth sign-in:** Connect from Claude, ChatGPT, or Cursor with one click — no API key to manage.
 - **Local / npm server:** `npx vugola-mcp@1.4.2` (uses a `vug_sk_` API key from `https://www.vugola.com/dashboard/api-key`, included on every paid plan).
 
@@ -23,7 +24,7 @@ Add the remote server URL to your MCP config (see [`mcp.json`](./mcp.json)):
 {
   "mcpServers": {
     "vugola": {
-      "url": "https://www.vugolaai.com/api/mcp"
+      "url": "https://www.vugola.com/api/mcp-studio"
     }
   }
 }
@@ -39,21 +40,14 @@ export VUGOLA_API_KEY="vug_sk_your_key_here"
 ## What You Can Do via MCP
 
 - **AI Clipping:** Pass any YouTube, Twitch, Kick, or direct video URL to extract high-retention moments in `9:16`, `1:1`, or `16:9` with animated captions.
+- **Images and videos:** Make them from a prompt, your own photos, or people and products you saved in Vugola. Checking the price is free. Not included in the ChatGPT connector or the npm server.
 - **Captioning:** Add styled burned-in captions to existing short videos.
 - **Multi-Platform Scheduling:** Schedule and publish finished clips to TikTok, Instagram, YouTube, X, LinkedIn, and Facebook.
 - **Hands-Free YouTube Automations:** Watch a YouTube channel and automatically clip and publish eligible new uploads (Creator & Pro plans).
 
 ## Pricing & Plans
 
-Vugola is a paid SaaS platform (no free tier; access starts after payment). Every paid plan includes Studio editor with 1080p export, AI clipping, unlimited scheduled posts, and both REST API & MCP access:
-
-| Plan | Monthly | Annual | AI Credits / mo | Social Platforms | Automations |
-| --- | --- | --- | --- | --- | --- |
-| **Starter** | $19.99/mo | $15.00/mo ($179.99/yr) | 50 | 2 | — |
-| **Creator** | $49.99/mo | $39.17/mo ($469.99/yr) | 300 | 4 | 1 channel |
-| **Pro** | $99.99/mo | $79.17/mo ($949.99/yr) | 800 | All 6 | Up to 5 channels |
-
-*1 AI credit = 1 AI prompt, AI edit, or clipping minute.*
+The tools run on your Vugola plan and its coins. See current plans and prices at https://www.vugola.com/pricing.
 
 ## Links
 
