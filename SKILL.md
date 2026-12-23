@@ -60,6 +60,7 @@ Then one text: "Which ratio do you want?" Wait for the answer.
 
 Same pattern — each video its own message, label as the caption.
 
+- `https://www.vugola.com/samples/caption-classic.mp4` — **"Classic — Clean white text with a black outline (default)"**
 - `https://www.vugola.com/samples/caption-highlighted.mp4` — **"Highlighted — Active word highlighted and scaled up"**
 - `https://www.vugola.com/samples/caption-scale.mp4` — **"Scale — Bouncy animation on active words"**
 - `https://www.vugola.com/samples/caption-minimalist.mp4` — **"Minimalist — Subtle, clean, no animation"**
@@ -69,11 +70,11 @@ Same pattern — each video its own message, label as the caption.
 
 Then one text: "Which caption style do you want?" Wait for the answer.
 
-The API also accepts `staticbox`, `glow` (white captions as spoken with a soft bloom and one neon accent word per line that rotates through five colors), `vlog` (cream serif word pages, no outline), and `classic` (clean white Roboto with a black outline, no animation). If the user names one directly, use it.
+The API also accepts `staticbox`, `glow` (white captions as spoken with a soft bloom and one neon accent word per line that rotates through five colors), and `vlog` (cream serif word pages, no outline). If the user names one directly, use it.
 
 ### Skipping steps
 
-If the user has already stated their preferences (e.g. "always 9:16 with highlighted captions"), remember that and skip asking. If they specify one preference with the URL, skip that step but still confirm the other.
+If the user has already stated their preferences (e.g. "always 9:16 with highlighted captions"), remember that and skip asking. If they specify one preference with the URL, skip that step but still confirm the other. If they leave the caption style to you, use `classic`.
 
 `caption_color` (hex, e.g. `#FF5733`) is optional — only use it if the user provides it. Do not ask for it.
 
@@ -144,7 +145,7 @@ POST /clip
 {
   "video_url": "https://www.youtube.com/watch?v=VIDEO_ID",
   "aspect_ratio": "9:16",
-  "caption_style": "highlighted",
+  "caption_style": "classic",
   "max_credits": 0
 }
 → 200 { status: "quote", job_started: false, credit_quote: { ai_credits: 50, billable_seconds: 600 } }
@@ -288,7 +289,7 @@ Product, billing, credits, platform support, and troubleshooting answers are in 
 
 ## Tips
 
-- **Confirm aspect ratio and caption style before clipping.** Missing either returns a `400`. Use the interactive previews above unless the user already told you their preference.
+- **Confirm aspect ratio and caption style before clipping.** A missing ratio returns a `400`; a missing caption style becomes `classic`. Use the interactive previews above unless the user already told you their preference.
 - **Poll, don't block.** Clipping jobs take 10–30 minutes. Poll `GET /clip/:job_id` every 30–60 seconds. Vugola also emails the user when clips are ready.
 - **Vugola-signed download links expire after ~1 hour.** Download clips promptly, or re-fetch `GET /clip/:job_id/download/all` to get fresh links.
 - **Rate limits:** `POST /clip` is 5/minute; max 3 jobs processing at once; 20 failed clip requests in an hour blocks further clip requests until the window resets.
