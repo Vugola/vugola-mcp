@@ -13,7 +13,7 @@ https://www.vugola.com/api/mcp-studio
 - **ChatGPT MCP connector:** `https://www.vugola.com/api/mcp-openai`
 - **Already connected?** Connections made with `https://www.vugola.com/api/mcp` keep working for clips, captions and scheduling. Add the address above once to get images and videos too.
 - **OAuth sign-in:** Connect from Claude, ChatGPT, or Cursor with one click — no API key to manage.
-- **Local / npm server:** `npx vugola-mcp@1.4.2` (uses a `vug_sk_` API key from `https://www.vugola.com/dashboard/api-key`, included on every paid plan).
+- **Local / npm server:** `npx vugola-mcp@1.4.3` (uses a `vug_sk_` API key from `https://www.vugola.com/dashboard/api-key`, included on every paid plan).
 
 ## Quick Setup
 
