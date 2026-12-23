@@ -40,7 +40,7 @@ export VUGOLA_API_KEY="vug_sk_your_key_here"
 ## What You Can Do via MCP
 
 - **AI Clipping:** Pass any YouTube, Twitch, Kick, or direct video URL to extract high-retention moments in `9:16`, `1:1`, or `16:9` with animated captions.
-- **Images and videos:** Make them from a prompt, your own photos, or people and products you saved in Vugola. Checking the price is free. Not included in the ChatGPT connector or the npm server.
+- **Images and videos:** Make them from a prompt, your own photos, or people and products you saved in Vugola. Agents that can send files from your computer, such as Claude Code and Cursor, can also use up to 3 short videos of yours to guide the look and motion. Checking the price is free. Not included in the ChatGPT connector or the npm server.
 - **Captioning:** Add styled burned-in captions to existing short videos.
 - **Multi-Platform Scheduling:** Schedule and publish finished clips to TikTok, Instagram, YouTube, X, LinkedIn, and Facebook.
 - **Hands-Free YouTube Automations:** Watch a YouTube channel and automatically clip and publish eligible new uploads (Creator & Pro plans).
